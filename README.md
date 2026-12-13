@@ -18,13 +18,19 @@ The matrix below is that pilot. It sums to 77 patches, so the percentage describ
 
 ![Patch-level confusion matrix: 25 true non-cancer, 6 false cancer calls, 0 missed cancer, 46 true cancer](docs/images/confusion_matrix.png)
 
-## Why the photograph has to be taken the same way
+## The imaging chamber
 
 A gross specimen is not a stable picture. The same tissue, shot at another angle or under another lamp, moved the measured features by about 8–15%. Fat and fibrous regions then looked like tumour, so a model can learn the room instead of the disease.
 
-Standardised imaging is the control at the camera, before any feature is computed: the same light, a fixed angle, and a calibrated setup, so two photographs of one specimen can be compared. Colour correction and scaling come after that. They cannot repair a photograph that was never taken the same way. These five photographs were made under ordinary clinical light, which is why those checks were required, and why the next set has to be taken under one protocol.
+The chamber is a 35 cm cube that removes that variable at the camera. Sixteen LEDs and the camera stay where they were calibrated. The specimen sits 32 cm below the lens, on a green cloth spread flat on the tray, and the frame is saved at 1024 × 1024. The tray is cleaned between specimens. Two photographs can then be compared, because the light and the distance did not change. Colour correction comes after that. It cannot repair a photograph that was never taken the same way.
 
-![Acquisition first: the same light and the same camera angle, then colour correction, then features](docs/images/standardized_acquisition.jpg)
+<p>
+<img src="docs/images/chamber_front.jpg" width="31%" alt="Front of the imaging chamber, camera mounted on top">
+<img src="docs/images/chamber_side.jpg" width="31%" alt="Side of the imaging chamber, specimen drawer closed">
+<img src="docs/images/chamber_tray.jpg" width="31%" alt="Specimen tray inside the imaging chamber">
+</p>
+
+The build, the lock on the camera, and the cloth protocol are in the [imaging chamber note](docs/imaging_chamber.md).
 
 ## Why patches, not a drawn tumour outline
 
@@ -63,11 +69,13 @@ The counts, the plots, and the reading of each figure are in the [results note](
 | | |
 |---|---|
 | [Project summary](docs/project_overview.md) | The clinical problem in one page |
+| [Imaging chamber](docs/imaging_chamber.md) | The 35 cm cube, the lights, and why the photograph has to be taken the same way |
 | [Initial segmentation approach](<docs/Methodology — Initial Segmentation-Based Approach (Failed Approach).md>) | The outline method, and why it was dropped |
 | [Final patch-based approach](<docs/Methodology — Final Patch-Based Approach (Current Approach).md>) | The pipeline behind the numbers above |
 | [Experimental results](docs/results.md) | Matrix, texture plots, feature ranks |
 | [Example notebook](basic_ml_workflow.ipynb) | Public sketch of the workflow |
 | [Overview slides](docs/overviews/Breast_Cancer_Tissue_Analysis_Overview.pdf) | Three-page project overview |
+| [Chamber and pipeline slides](docs/overviews/Breast_Tissue_AI_Presentation.pdf) | The imaging chamber, then the patch pipeline |
 | [Classification talk](docs/overviews/Cancer_Tissue_Classification_Overview.pdf) | Why the features have to survive a change of light |
 | [Write-up](docs/overviews/Cancer_Cell_Detection_Writeup.docx) | Full method and the patch-level results |
 

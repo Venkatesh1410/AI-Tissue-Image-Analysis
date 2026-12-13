@@ -4,6 +4,10 @@ Gross breast-tissue photographs are still read by eye. Malignant tissue, fat, an
 
 **Venkatesh Mishra.** Supervisors: Dr. Abhishek Raj (IIT Patna) and Dr. Shreekanth Bharti (AIIMS Patna).
 
+## The photograph
+
+The measurements only mean something if the photograph was taken the same way each time. A 35 cm imaging chamber holds the camera 32 cm above the specimen, under 16 LEDs that are not moved after calibration, with the tissue on a green cloth. Frames are 1024 × 1024. The build and the three photographs of the chamber are in the [imaging chamber note](imaging_chamber.md).
+
 ## What was tried first
 
 Colour thresholds and a drawn tumour outline. The outline did not stay on the tumour. Fat and fibrous regions were repeatedly marked as cancer, and the same specimen under a new angle or a new light moved the feature values by about 8–15%. That method is written up in the [initial segmentation note](<Methodology — Initial Segmentation-Based Approach (Failed Approach).md>).

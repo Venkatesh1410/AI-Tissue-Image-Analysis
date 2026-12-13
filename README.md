@@ -5,6 +5,8 @@ A patch-based computer-vision pipeline for gross breast-tissue photographs. It t
 **Venkatesh Mishra** · [GitHub](https://github.com/Venkatesh1410)  
 Supervisors: **Dr. Abhishek Raj** (IIT Patna) and **Dr. Shreekanth Bharti** (AIIMS Patna)
 
+> **In plain words.** After breast-cancer surgery, the removed tissue is first judged by eye, and fat or scar tissue can look like tumour. I built a closed camera chamber so every specimen is photographed under the same light, then a classifier that labels small squares of the photo as cancer or not. In the five-photo pilot it flagged all 46 cancer squares, with 6 false alarms among 31 healthy ones. Walkthrough with pictures: [venkatesh1410.github.io](https://venkatesh1410.github.io/#tissue).
+
 Gross examination still depends on what a person sees. Fat and fibrous tissue often look like tumour. This project measures the specimen instead: local texture, colour, and structure, scored patch by patch. It is a second look for the record, not a diagnosis.
 
 | | |

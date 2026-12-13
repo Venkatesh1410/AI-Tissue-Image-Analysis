@@ -18,6 +18,14 @@ The matrix below is that pilot. It sums to 77 patches, so the percentage describ
 
 ![Patch-level confusion matrix: 25 true non-cancer, 6 false cancer calls, 0 missed cancer, 46 true cancer](docs/images/confusion_matrix.png)
 
+## Why the photograph has to be taken the same way
+
+A gross specimen is not a stable picture. The same tissue, shot at another angle or under another lamp, moved the measured features by about 8–15%. Fat and fibrous regions then looked like tumour, so a model can learn the room instead of the disease.
+
+Standardised imaging is the control at the camera, before any feature is computed: the same light, a fixed angle, and a calibrated setup, so two photographs of one specimen can be compared. Colour correction and scaling come after that. They cannot repair a photograph that was never taken the same way. These five photographs were made under ordinary clinical light, which is why those checks were required, and why the next set has to be taken under one protocol.
+
+![Acquisition first: the same light and the same camera angle, then colour correction, then features](docs/images/standardized_acquisition.jpg)
+
 ## Why patches, not a drawn tumour outline
 
 The first method tried to cut the tumour out of the photograph with colour and thresholding. It did not hold. Pale tumour and yellow fat share brightness and colour, so the outline jumped onto benign tissue. The same specimen, photographed at another angle or under other light, shifted the measured features by about 8–15%.

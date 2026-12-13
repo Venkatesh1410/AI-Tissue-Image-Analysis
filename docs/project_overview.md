@@ -2,7 +2,7 @@
 
 Gross breast-tissue photographs are still read by eye. Malignant tissue, fat, and fibrous tissue can share the same pale colour, so two readers, or the same reader under different light, need not agree. This project replaces that description with measurements.
 
-**Venkatesh Mishra.** Supervisors: Dr. Abhishek Raj (IIT Patna) and Dr. Vivek Bharti (AIIMS Patna).
+**Venkatesh Mishra.** Supervisors: Dr. Abhishek Raj (IIT Patna) and Dr. Shreekanth Bharti (AIIMS Patna).
 
 ## What was tried first
 

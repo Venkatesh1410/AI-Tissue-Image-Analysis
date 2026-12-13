@@ -3,7 +3,7 @@
 A patch-based computer-vision pipeline for gross breast-tissue photographs. It turns texture and colour into features a classifier can use, after direct tumour segmentation proved unreliable.
 
 **Venkatesh Mishra** · [GitHub](https://github.com/Venkatesh1410)  
-Supervisors: **Dr. Abhishek Raj** (IIT Patna) and **Dr. Vivek Bharti** (AIIMS Patna)
+Supervisors: **Dr. Abhishek Raj** (IIT Patna) and **Dr. Shreekanth Bharti** (AIIMS Patna)
 
 Gross examination still depends on what a person sees. Fat and fibrous tissue often look like tumour. This project measures the specimen instead: local texture, colour, and structure, scored patch by patch. It is a second look for the record, not a diagnosis.
 

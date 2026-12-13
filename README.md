@@ -35,10 +35,11 @@ The methodology focuses on extracting meaningful texture, color, and structural 
 
 ## Repository Structure
 
-- `project_overview.md` → Project summary
-- `Methodology — Initial Segmentation...` → Initial failed segmentation-based approach
-- `Methodology — Final Patch-Based...` → Final patch-based methodology
-- `results.md` → Experimental results and analysis
+- [Project summary](docs/project_overview.md)
+- [Initial segmentation approach](<docs/Methodology — Initial Segmentation-Based Approach (Failed Approach).md>) — the first method, which did not hold up
+- [Final patch-based approach](<docs/Methodology — Final Patch-Based Approach (Current Approach).md>) — the method used for the reported results
+- [Experimental results](docs/results.md) — confusion matrix, texture plots, and feature importance
+- [Example notebook](basic_ml_workflow.ipynb) — the public workflow sketch
 
 ---
 
@@ -46,8 +47,7 @@ The methodology focuses on extracting meaningful texture, color, and structural 
 
 The project demonstrated promising classification performance with strong sensitivity toward cancer tissue detection using handcrafted feature engineering approaches.
 
-See:
-- `results.md`
+The figures and the confusion-matrix counts are in the [experimental results](docs/results.md).
 
 ---
 

@@ -1,5 +1,7 @@
 # Results
 
+Pilot on five gross specimen photographs (3 malignant, 1 non-cancerous, 1 phyllodes). The matrix below is patch-level: 46 cancer patches found, 25 non-cancer patches correctly left alone, 6 false alarms, and no missed cancer patch. That is the “about 90%” figure in the project overview. It describes this set of patches, not a clinical trial.
+
 ## 1. Background Removal Results
 
 GrabCut segmentation successfully isolated the tissue specimen from surrounding background artifacts.

@@ -1,71 +1,74 @@
-# AI-Based Tissue Image Analysis using Patch-Based Machine Learning
+# Breast tissue, read as numbers
 
-Patch-based Computer Vision framework for breast tissue image analysis using feature engineering and ML classification.
+A patch-based computer-vision pipeline for gross breast-tissue photographs. It turns texture and colour into features a classifier can use, after direct tumour segmentation proved unreliable.
 
----
+**Venkatesh Mishra** · [GitHub](https://github.com/Venkatesh1410)  
+Supervisors: **Dr. Abhishek Raj** (IIT Patna) and **Dr. Vivek Bharti** (AIIMS Patna)
 
-## Overview
+Gross examination still depends on what a person sees. Fat and fibrous tissue often look like tumour. This project measures the specimen instead: local texture, colour, and structure, scored patch by patch. It is a second look for the record, not a diagnosis.
 
-This project presents a research-oriented Computer Vision framework for analyzing gross breast tissue images using patch-based feature engineering and machine learning classification.
+| | |
+|---|---|
+| Specimens in the pilot | **5** photographs: 3 malignant, 1 non-cancerous, 1 phyllodes |
+| Patches | **about 77** overlapping patches from each photograph |
+| Patch-level result | **about 90%** accuracy on the pilot matrix |
+| Missed cancer patches | **0** (46 found, 6 false alarms, 25 correctly called non-cancer) |
 
-The methodology focuses on extracting meaningful texture, color, and structural information from tissue samples using:
-- GLCM texture analysis
-- Local Binary Patterns (LBP)
-- HSV/LAB color-space analysis
-- Patch-based feature engineering
-- Machine Learning classification
+The matrix below is that pilot. It sums to 77 patches, so the percentage describes this small set, not a hospital trial.
 
----
-## Workflow
+![Patch-level confusion matrix: 25 true non-cancer, 6 false cancer calls, 0 missed cancer, 46 true cancer](docs/images/confusion_matrix.png)
 
-![Workflow](docs/images/workflow.png)
+## Why patches, not a drawn tumour outline
 
----
-## Key Features
+The first method tried to cut the tumour out of the photograph with colour and thresholding. It did not hold. Pale tumour and yellow fat share brightness and colour, so the outline jumped onto benign tissue. The same specimen, photographed at another angle or under other light, shifted the measured features by about 8–15%.
 
-- Patch-based tissue analysis
-- GLCM texture extraction
-- LBP feature extraction
-- HSV/LAB feature analysis
-- ROI-based preprocessing
-- ML classification pipeline
-- Feature importance analysis
+The method that was kept does not need a perfect outline.
 
----
+![Pipeline from the tissue photograph to classification](docs/images/workflow.png)
 
-## Repository Structure
+1. **Background removal.** GrabCut lifts the specimen off the tray and cloth. Morphology cleans small gaps.
+2. **Region of interest.** Analysis stays on the central 80–90% of the tissue, away from the lit edge.
+3. **Patches.** About 77 squares per image, overlapped by 50%, so a detail on a border is not cut in half.
+4. **Features.** GLCM texture (contrast, dissimilarity, homogeneity, energy, correlation, ASM), local binary patterns, Shannon entropy, plus HSV and LAB colour. Edge density helps separate fibrous tumour from smooth fat.
+5. **Scale.** Min-max normalisation puts every feature on 0–1, so a large number cannot dominate.
+6. **Classifier.** Random forest and SVM on those features. A multi-scale CNN and an ensemble with the forest are the next step, not part of this result.
 
-- [Project summary](docs/project_overview.md)
-- [Initial segmentation approach](<docs/Methodology — Initial Segmentation-Based Approach (Failed Approach).md>) — the first method, which did not hold up
-- [Final patch-based approach](<docs/Methodology — Final Patch-Based Approach (Current Approach).md>) — the method used for the reported results
-- [Experimental results](docs/results.md) — confusion matrix, texture plots, and feature importance
-- [Example notebook](basic_ml_workflow.ipynb) — the public workflow sketch
+Full steps: [why segmentation failed](<docs/Methodology — Initial Segmentation-Based Approach (Failed Approach).md>) and [the patch method](<docs/Methodology — Final Patch-Based Approach (Current Approach).md>).
 
----
+## What the model actually used
 
-## Results
+Local texture came first. The strongest single feature was an LBP pattern (`lbp_0`), then the spread of HSV saturation (`hsv_std_s`). Colour variation mattered, but it did not replace texture.
 
-The project demonstrated promising classification performance with strong sensitivity toward cancer tissue detection using handcrafted feature engineering approaches.
+![Top features: LBP patterns, then HSV and LAB colour statistics](docs/images/feature_importance.png)
 
-The figures and the confusion-matrix counts are in the [experimental results](docs/results.md).
+| Step | What it looks like |
+|---|---|
+| Specimen isolated from the tray | ![Background removal](docs/images/background_removal.png) |
+| One photograph cut into overlapping squares | ![Patch extraction](docs/images/patch_extraction.png) |
+| Texture across a cancer specimen | ![GLCM across patches](docs/images/glcm_graph.png) |
+| Colour across the same specimen | ![HSV across patches](docs/images/hsv_graph.png) |
 
----
+The counts, the plots, and the reading of each figure are in the [results note](docs/results.md).
 
-## Research Status
+## Read this repository
 
-This project is currently under patent preparation.
+| | |
+|---|---|
+| [Project summary](docs/project_overview.md) | The clinical problem in one page |
+| [Initial segmentation approach](<docs/Methodology — Initial Segmentation-Based Approach (Failed Approach).md>) | The outline method, and why it was dropped |
+| [Final patch-based approach](<docs/Methodology — Final Patch-Based Approach (Current Approach).md>) | The pipeline behind the numbers above |
+| [Experimental results](docs/results.md) | Matrix, texture plots, feature ranks |
+| [Example notebook](basic_ml_workflow.ipynb) | Public sketch of the workflow |
+| [Overview slides](docs/overviews/Breast_Cancer_Tissue_Analysis_Overview.pdf) | Three-page project overview |
+| [Classification talk](docs/overviews/Cancer_Tissue_Classification_Overview.pdf) | Why the features have to survive a change of light |
+| [Write-up](docs/overviews/Cancer_Cell_Detection_Writeup.docx) | Full method and the patch-level results |
 
-To protect intellectual property, the following are intentionally withheld:
-- complete source code
-- full datasets
-- trained model weights
-- proprietary implementation details
+## Stack
 
-This repository is intended as a research showcase demonstrating:
-- methodology
-- workflow architecture
-- feature engineering techniques
-- experimental findings
-- visualization outputs
+Python, OpenCV, scikit-image, scikit-learn, NumPy, pandas, Matplotlib. The packages used for the public notebook are listed in [docs/requirements.txt](docs/requirements.txt).
 
-rather than serving as a complete implementation release.
+## What this is not
+
+Five photographs from one setting. The 90% figure is patch-level on that pilot, with no missed cancer patch and six false alarms. It has not been tested as a clinical device, and a larger set is required before the same numbers can be claimed on whole specimens. A multi-scale network and a fused ensemble are planned, not reported here.
+
+Some implementation detail, the full image set, and the trained weights are withheld while a patent is prepared. The pages above are the method, the figures, and the pilot result.
